@@ -559,23 +559,18 @@
 
       let createdId = 'QDM-' + Math.floor(100000 + Math.random() * 900000);
 
-      if (supabaseClient) {
-        const { data, error } = await supabaseClient
-          .from('orders')
-          .insert([orderPayload])
-          .select('id')
-          .single();
+     if (supabaseClient) {
+  const { error } = await supabaseClient
+    .from('orders')
+    .insert([orderPayload]);
 
-        if (error) {
-          alert("Buyurtmani saqlashda xatolik yuz berdi: " + error.message);
-          btn.disabled = false;
-          btn.textContent = 'Buyurtmani tasdiqlash';
-          return;
-        }
-        if (data && data.id) {
-          createdId = data.id.slice(0, 8).toUpperCase();
-        }
-      }
+  if (error) {
+    alert("Buyurtmani saqlashda xatolik yuz berdi: " + error.message);
+    btn.disabled = false;
+    btn.textContent = 'Buyurtmani tasdiqlash';
+    return;
+  }
+}
 
       cart = [];
       saveCart();
